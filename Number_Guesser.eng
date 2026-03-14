@@ -1,0 +1,32 @@
+# Number Guesser game in Engine
+# Guess the secret number between 1 and 100.
+
+show "Number Guesser"
+show "I'm thinking of a number between 1 and 100."
+show "Type 'exit' to quit."
+show ""
+
+var secret = rand(1, 100)
+var tries = 0
+
+while true {
+    var text = input("Your guess: ")
+
+    if text == "exit" {
+        show "bye"
+        return
+    }
+
+    var guess = int(text)
+    tries = tries + 1
+
+    if guess < secret {
+        show "Too low"
+    } else if guess > secret {
+        show "Too high"
+    } else {
+        show "Correct!"
+        show "Tries: " + str(tries)
+        return
+    }
+}
